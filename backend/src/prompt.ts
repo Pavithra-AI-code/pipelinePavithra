@@ -31,7 +31,7 @@ Guidelines:
 Return ONLY the JSON object, no additional text or formatting.`
 
 export function buildPrompt(request: GenerateRequest): string {
-  const { storyTitle, acceptanceCriteria, description, additionalInfo } = request
+  const { storyTitle, acceptanceCriteria, summary, description, additionalInfo } = request
   
   let userPrompt = `Generate comprehensive test cases for the following user story:
 
@@ -40,6 +40,11 @@ Story Title: ${storyTitle}
 Acceptance Criteria:
 ${acceptanceCriteria}
 `
+
+  const trimmedSummary = summary?.trim()
+  if (trimmedSummary) {
+    userPrompt += `\nSummary:\n${trimmedSummary}\n`
+  }
 
   if (description) {
     userPrompt += `\nDescription:
